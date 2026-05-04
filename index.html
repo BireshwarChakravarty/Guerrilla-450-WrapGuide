@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RE GUERRILLA 450 — ASH BLACK WRAP GUIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08090A; --surface:#0F1012; --card:#161819; --card2:#1D1F21;
+  --rim:rgba(255,255,255,.06); --rim2:rgba(255,255,255,.12);
+  --red:#C8102E; --rglow:rgba(200,16,46,.4); --rdim:rgba(200,16,46,.12);
+  --tin:#8A8380; --tinlt:#B4AFA8;
+  --fg:#EDE8E2; --fg2:#9B9690;
+  --mono:'JetBrains Mono',monospace; --sans:'Plus Jakarta Sans',sans-serif; --disp:'Bebas Neue',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--fg);font-family:var(--sans);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* grain */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+  animation:gr .12s steps(1) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-1%,-2%)}50%{transform:translate(2%,1%)}75%{transform:translate(-1%,2%)}100%{transform:translate(1%,-1%)}}
+
+/* cursor */
+#cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:exclusion}
+#cd{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+#cr{position:absolute;width:36px;height:36px;border:1px solid rgba(255,255,255,.5);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s var(--spring),height .2s var(--spring),border-color .2s}
+body.hov #cr{width:56px;height:56px;border-color:var(--red)}
+@media(hover:none){#cur{display:none}}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+#nav.stuck{background:rgba(8,9,10,.92);backdrop-filter:blur(24px) saturate(2);border-color:var(--rim)}
+.nl{font-family:var(--disp);font-size:1rem;letter-spacing:.15em;display:flex;align-items:center;gap:.5rem}
+.ndot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{transform:scale(1)}50%{transform:scale(1.6);opacity:.5}}
+nav ul{display:flex;gap:1.8rem;list-style:none}
+nav a{font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);transition:color .2s}
+nav a:hover,nav a.on{color:var(--fg)}
+.ncta{background:var(--red);color:#fff;border-radius:3px;padding:.4rem 1.1rem;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s var(--spring),box-shadow .2s}
+.ncta:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--rglow)}
+#hbg{display:none;flex-direction:column;gap:5px;padding:4px}
+#hbg span{display:block;width:20px;height:1.5px;background:var(--fg);transition:transform .3s,opacity .3s}
+@media(max-width:720px){nav ul,.ncta{display:none}#hbg{display:flex}}
+#mob{position:fixed;inset:0;background:var(--ink);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform .4s var(--ease)}
+#mob.open{transform:translateX(0)}
+#mob a{font-family:var(--disp);font-size:2.8rem;letter-spacing:.1em;transition:color .2s}
+#mob a:hover{color:var(--red)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv1{transition-delay:.1s}.rv2{transition-delay:.2s}.rv3{transition-delay:.3s}.rv4{transition-delay:.4s}
+
+/* labels / headings */
+.lbl{font-family:var(--mono);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.lbl::before{content:'';width:20px;height:1px;background:var(--red)}
+h2.dt{font-family:var(--disp);font-size:clamp(2.8rem,7vw,6.5rem);letter-spacing:.04em;line-height:.92}
+.sub{font-size:.95rem;color:var(--fg2);max-width:520px;margin-top:1rem;line-height:1.75}
+.wrap{max-width:1340px;margin:0 auto;padding:0 2.5rem}
+
+/* ─── HERO split ─── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+#herol{background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:100px 3rem 3rem;position:relative;z-index:2}
+#herol::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(255,255,255,.012) 2px,rgba(255,255,255,.012) 4px)}
+#herol::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--red) 30%,var(--red) 70%,transparent)}
+#herobd{display:inline-flex;align-items:center;gap:.5rem;background:var(--rdim);border:1px solid var(--red);border-radius:2px;padding:.28rem .7rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--red);margin-bottom:1.8rem;opacity:0;animation:fu .6s .3s var(--ease) forwards}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#herot{font-family:var(--disp);font-size:clamp(5rem,11vw,10.5rem);letter-spacing:.02em;line-height:.88;opacity:0;animation:fu .8s .5s var(--ease) forwards}
+.ht1{color:var(--fg)}.ht2{color:var(--red);display:block}.ht3{color:var(--tinlt);display:block}
+#heromt{margin-top:2rem;display:flex;flex-direction:column;gap:.6rem;opacity:0;animation:fu .7s .85s var(--ease) forwards}
+.hm{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--fg2)}
+.hm::before{content:'—';color:var(--red)}
+#heroscr{margin-top:auto;padding-top:3rem;opacity:0;animation:fu .6s 1.3s ease forwards;font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:var(--fg2);display:flex;align-items:center;gap:.8rem}
+.sl{width:40px;height:1px;background:linear-gradient(to right,var(--red),transparent);animation:slani 1.6s ease-in-out infinite}
+@keyframes slani{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+#heror{position:relative;overflow:hidden}
+#heror img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);animation:hz 10s var(--ease) forwards}
+@keyframes hz{to{transform:scale(1)}}
+#heror::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,transparent 30%,rgba(8,9,10,.45) 100%)}
+@media(max-width:900px){#hero{grid-template-columns:1fr;min-height:auto}#heror{height:52vw}#herol{padding:80px 1.5rem 2.5rem}}
+
+/* ─── TICKER ─── */
+#ticker{background:var(--red);padding:.5rem 0;overflow:hidden}
+.tki{display:flex;width:max-content;animation:tka 24s linear infinite}
+@keyframes tka{to{transform:translateX(-50%)}}
+.tks{font-family:var(--mono);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0 2.5rem;white-space:nowrap}
+
+/* ─── STATS ─── */
+#stats{border-top:1px solid var(--rim);border-bottom:1px solid var(--rim);background:var(--surface);padding:2.5rem 0}
+.stg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.si{text-align:center;flex:1;min-width:110px}
+.sn{font-family:var(--disp);font-size:clamp(2.2rem,4vw,3.5rem);letter-spacing:.03em;display:block;line-height:1}
+.su{color:var(--red)}
+.sl2{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);margin-top:.3rem}
+.sdv{width:1px;background:var(--rim);align-self:stretch}
+@media(max-width:600px){.sdv{display:none}}
+
+/* ─── BEFORE/AFTER ─── */
+#ba-sec{padding:8rem 0;background:var(--ink)}
+.bal{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:center}
+@media(max-width:860px){.bal{grid-template-columns:1fr;gap:3rem}}
+#ba{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:1400/800;
+  box-shadow:0 0 0 1px var(--rim),0 50px 100px rgba(0,0,0,.7);cursor:ew-resize;user-select:none;background:var(--ink)}
+#bab,#baa{position:absolute;inset:0;background:center/cover no-repeat}
+#ba::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.05) 2px,rgba(0,0,0,.05) 4px)}
+#bal{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.85);transform:translateX(-50%);z-index:4}
+#bah{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.6);z-index:5;cursor:ew-resize}
+.bac{position:absolute;bottom:1rem;z-index:4;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);border-radius:2px;padding:.25rem .65rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:#fff;pointer-events:none}
+#bac1{left:1rem}#bac2{right:1rem}
+.bahint{text-align:center;font-family:var(--mono);font-size:.58rem;color:var(--fg2);letter-spacing:.12em;margin-top:.6rem}
+/* pill chips */
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+.chip{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;padding:.22rem .6rem;border-radius:2px;border:1px solid var(--rim2);color:var(--fg2)}
+.chip.r{border-color:var(--red);color:var(--red);background:var(--rdim)}
+
+/* ─── 360 TURNTABLE ─── */
+#t360{padding:8rem 0;background:var(--surface)}
+#t360 .hd{text-align:center;margin-bottom:3.5rem}
+#t360 .hd .lbl{justify-content:center}
+#tt{position:relative;max-width:1100px;margin:0 auto;border-radius:8px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--rim),0 60px 120px rgba(0,0,0,.8)}
+#tc{width:100%;display:block;aspect-ratio:1400/800;cursor:ew-resize;touch-action:none}
+#tt::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 6px)}
+/* corner brackets */
+#tt::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:
+    linear-gradient(to right,var(--red) 2px,transparent 2px) top left/28px 28px no-repeat,
+    linear-gradient(to bottom,var(--red) 2px,transparent 2px) top left/28px 28px no-repeat,
+    linear-gradient(to left,var(--red) 2px,transparent 2px) top right/28px 28px no-repeat,
+    linear-gradient(to bottom,var(--red) 2px,transparent 2px) top right/28px 28px no-repeat,
+    linear-gradient(to right,var(--red) 2px,transparent 2px) bottom left/28px 28px no-repeat,
+    linear-gradient(to top,var(--red) 2px,transparent 2px) bottom left/28px 28px no-repeat,
+    linear-gradient(to left,var(--red) 2px,transparent 2px) bottom right/28px 28px no-repeat,
+    linear-gradient(to top,var(--red) 2px,transparent 2px) bottom right/28px 28px no-repeat}
+#dh{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;pointer-events:none;z-index:5;transition:opacity .4s}
+#dh.hide{opacity:0}
+.dha{font-size:1.8rem;color:rgba(255,255,255,.3);animation:dhp 1.8s ease-in-out infinite}
+.dha:last-child{animation-delay:.9s}
+@keyframes dhp{0%,100%{opacity:.3}50%{opacity:.75}}
+#dh span{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:rgba(255,255,255,.3);text-transform:uppercase}
+#thud{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;background:var(--card);border-top:1px solid var(--rim);max-width:1100px;margin:0 auto;border-radius:0 0 8px 8px;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em}
+#thud1{color:var(--fg2)}#that{color:var(--fg)}#thud2{color:var(--red)}
+#fdots{display:flex;justify-content:center;gap:.5rem;margin-top:1.1rem}
+.fd{width:28px;height:3px;border-radius:2px;background:var(--rim2);cursor:pointer;transition:background .2s,width .2s var(--spring)}
+.fd.on{background:var(--red);width:38px}
+#alabs{display:flex;justify-content:center;gap:.8rem;margin-top:.7rem;flex-wrap:wrap}
+.al{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;color:var(--fg2);padding:.18rem .5rem;border-radius:2px;border:1px solid var(--rim);cursor:pointer;transition:color .2s,border-color .2s}
+.al:hover,.al.on{color:var(--red);border-color:var(--red)}
+
+/* ─── COLORS ─── */
+#colors{padding:8rem 0;background:var(--ink)}
+.czh{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:4rem}
+@media(max-width:720px){.czh{grid-template-columns:1fr}}
+.czg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rim);border:1px solid var(--rim);border-radius:8px;overflow:hidden}
+@media(max-width:900px){.czg{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.czg{grid-template-columns:1fr}}
+.czc{background:var(--card);position:relative;overflow:hidden;cursor:pointer;transition:background .25s}
+.czc:hover{background:var(--card2)}
+.czb{height:88px;position:relative}
+.czb::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 3px,rgba(0,0,0,.14) 3px,rgba(0,0,0,.14) 6px)}
+.czb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.38))}
+.czid{position:absolute;bottom:.5rem;right:.7rem;z-index:1;font-family:var(--disp);font-size:3.5rem;letter-spacing:.02em;color:rgba(255,255,255,.1);line-height:1}
+.czbody{padding:1.15rem}
+.czname{font-family:var(--disp);font-size:1rem;letter-spacing:.06em;margin-bottom:.2rem}
+.czfin{font-family:var(--mono);font-size:.53rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem}
+.czrow{display:flex;justify-content:space-between;gap:.3rem;padding:.22rem 0;border-bottom:1px solid var(--rim)}
+.czrow:last-child{border-bottom:none}
+.czk{font-family:var(--mono);font-size:.57rem;color:var(--fg2)}
+.czv{font-family:var(--mono);font-size:.57rem;color:var(--fg);text-align:right}
+.czmore{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.czc.open .czmore{max-height:180px}
+.czexp{position:absolute;top:.6rem;right:.6rem;width:24px;height:24px;background:rgba(0,0,0,.4);border:1px solid var(--rim);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:transform .3s,border-color .2s}
+.czc.open .czexp{transform:rotate(45deg);border-color:var(--red)}
+
+/* ─── PANEL EXPLORER ─── */
+#explorer{padding:8rem 0;background:var(--surface)}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:860px){.exg{grid-template-columns:1fr}}
+#eiw{position:sticky;top:80px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--rim),0 40px 80px rgba(0,0,0,.6)}
+#eiw img{width:100%;display:block;transition:filter .4s}
+#eiw:hover img{filter:brightness(.88)}
+.hs{position:absolute;cursor:pointer}
+.hsr{position:absolute;inset:0;border:1.5px solid var(--red);border-radius:50%;animation:hsp 2.2s ease-in-out infinite}
+.hsd{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;background:var(--red);border-radius:50%;transition:transform .2s var(--spring)}
+.hs:hover .hsd{transform:translate(-50%,-50%) scale(1.5)}
+@keyframes hsp{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(2.2);opacity:0}}
+.hstag{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);background:rgba(8,9,10,.9);border:1px solid var(--rim);border-radius:2px;padding:.16rem .5rem;font-family:var(--mono);font-size:.53rem;letter-spacing:.1em;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.hs:hover .hstag{opacity:1}
+.plist{display:flex;flex-direction:column;gap:.4rem}
+.pi{display:flex;align-items:center;gap:1rem;padding:.85rem 1.1rem;border-radius:5px;background:var(--card);border:1px solid var(--rim);cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--spring)}
+.pi:hover{border-color:var(--rim2);transform:translateX(4px)}
+.pi.on{border-color:var(--red);background:var(--card2)}
+.piz{width:36px;height:36px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:.95rem;font-weight:700}
+.pin{flex:1}
+.piname{font-size:.83rem;font-weight:600;margin-bottom:.1rem}
+.pidesc{font-family:var(--mono);font-size:.56rem;letter-spacing:.06em;color:var(--fg2)}
+.pisz{font-family:var(--mono);font-size:.58rem;color:var(--tinlt)}
+
+/* ─── LAYERS ─── */
+#layers{padding:8rem 0;background:var(--ink)}
+.layg{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:860px){.layg{grid-template-columns:1fr}}
+.lv{position:sticky;top:80px;border-radius:6px;overflow:hidden;aspect-ratio:1400/800;box-shadow:0 0 0 1px var(--rim),0 40px 80px rgba(0,0,0,.6);background:var(--card)}
+.li{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .5s var(--ease)}
+.li.on{opacity:1}
+.lbadge{position:absolute;bottom:1rem;left:1rem;background:rgba(8,9,10,.88);backdrop-filter:blur(10px);border:1px solid var(--rim);border-radius:3px;padding:.35rem .75rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;transform:translateY(8px);opacity:0;transition:all .35s var(--ease)}
+.lbadge.show{transform:translateY(0);opacity:1}
+.lss{display:flex;flex-direction:column}
+.ls{padding:2rem 0;border-bottom:1px solid var(--rim);cursor:pointer}
+.ls:last-child{border-bottom:none}
+.lsh{display:flex;align-items:center;gap:.85rem}
+.lsn{font-family:var(--mono);font-size:.63rem;color:var(--fg2);min-width:2.2rem}
+.lst{font-family:var(--disp);font-size:1.45rem;letter-spacing:.06em;color:var(--fg2);flex:1;transition:color .3s}
+.ls.on .lst{color:var(--fg)}
+.lsic{width:30px;height:30px;border-radius:50%;border:1px solid var(--rim);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:background .3s,border-color .3s}
+.ls.on .lsic{background:var(--rdim);border-color:var(--red)}
+.lsb{max-height:0;overflow:hidden;transition:max-height .5s var(--ease),margin-top .3s}
+.ls.on .lsb{max-height:200px;margin-top:.8rem}
+.lsb p{font-size:.875rem;color:var(--fg2);line-height:1.75}
+.lsfilm{display:inline-block;margin-top:.6rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--red);background:var(--rdim);padding:.2rem .5rem;border-radius:2px;border:1px solid var(--red)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid rgba(255,255,255,.1);vertical-align:middle;margin-right:5px}
+
+/* ─── GRAPHICS ─── */
+#gfx{padding:8rem 0;background:var(--surface)}
+.gfxg{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center}
+@media(max-width:860px){.gfxg{grid-template-columns:1fr}}
+.gfxiw{border-radius:6px;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--rim),0 40px 80px rgba(0,0,0,.6)}
+.gfxiw img{width:100%;display:block;transition:filter .4s}
+.gfxiw::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 55%,rgba(200,16,46,0) 20%,rgba(200,16,46,.22) 60%,transparent 80%);opacity:0;transition:opacity .4s;pointer-events:none}
+.gfxiw:hover::after{opacity:1}
+.gfxiw:hover img{filter:brightness(1.1)}
+.glist{display:flex;flex-direction:column;gap:.8rem}
+.gc{background:var(--card);border:1px solid var(--rim);border-radius:6px;padding:1.1rem 1.2rem;transition:border-color .2s}
+.gc:hover{border-color:var(--rim2)}
+.gcid{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--red);border-radius:3px;font-family:var(--disp);font-size:.85rem;color:#fff;margin-bottom:.5rem}
+.gct{font-size:.82rem;font-weight:600;margin-bottom:.3rem}
+.gcb{font-family:var(--mono);font-size:.62rem;color:var(--fg2);line-height:1.7;letter-spacing:.03em}
+.gcb strong{color:var(--fg)}
+
+/* ─── INSTALL TIMELINE ─── */
+#install{padding:8rem 0;background:var(--ink)}
+.inth{text-align:center;margin-bottom:5rem}
+.inth .lbl{justify-content:center}
+.tl{position:relative;max-width:820px;margin:0 auto;padding-left:60px}
+.tlline{position:absolute;left:28px;top:0;bottom:0;width:1px;background:var(--rim)}
+.tlprog{position:absolute;left:28px;top:0;width:1px;background:var(--red);height:0%;transition:height .6s var(--ease);box-shadow:0 0 12px var(--rglow)}
+.ts{position:relative;padding:0 0 2.5rem;z-index:1}
+.tsd{position:absolute;left:-46px;top:4px;width:34px;height:34px;border-radius:50%;background:var(--card);border:1.5px solid var(--rim);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.62rem;color:var(--fg2);transition:all .35s}
+.ts.done .tsd{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 16px var(--rglow)}
+.tst{font-family:var(--disp);font-size:1.35rem;letter-spacing:.06em;margin-bottom:.4rem}
+.tsd2{font-size:.875rem;color:var(--fg2);line-height:1.75}
+.tsz{display:inline-block;margin-top:.5rem;font-family:var(--mono);font-size:.57rem;letter-spacing:.12em;color:var(--red);background:var(--rdim);padding:.16rem .5rem;border-radius:2px;border:1px solid var(--red)}
+
+/* ─── CHECKLIST ─── */
+#checklist{padding:8rem 0;background:var(--surface)}
+.clg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:860px){.clg{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.clg{grid-template-columns:1fr}}
+.clcard{background:var(--card);border:1px solid var(--rim);border-radius:6px;overflow:hidden}
+.clh{padding:.85rem 1.1rem;border-bottom:1px solid var(--rim);font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;justify-content:space-between}
+.clhp{font-size:.55rem;color:var(--fg2)}
+.clpb{height:2px;background:var(--rim)}
+.clpf{height:100%;background:var(--red);width:0%;transition:width .4s var(--ease)}
+.cli{display:flex;align-items:center;gap:.75rem;padding:.55rem 1.1rem;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--rim)}
+.cli:last-child{border-bottom:none}
+.cli:hover{background:var(--card2)}
+.clcb{width:17px;height:17px;border-radius:3px;border:1.5px solid var(--rim2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s var(--spring)}
+.cli.ck .clcb{background:var(--red);border-color:var(--red);transform:scale(1.1)}
+.clck{opacity:0;transform:scale(0);font-size:.55rem;color:#fff;font-weight:700;transition:all .2s var(--spring)}
+.cli.ck .clck{opacity:1;transform:scale(1)}
+.clt{font-size:.78rem;transition:color .2s}
+.cli.ck .clt{color:var(--fg2);text-decoration:line-through}
+.clq{font-family:var(--mono);font-size:.58rem;color:var(--red)}
+
+/* ─── GALLERY ─── */
+#gallery{padding:6rem 0;background:var(--ink)}
+.galg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+@media(max-width:860px){.galg{grid-template-columns:repeat(2,1fr)}}
+.gali{aspect-ratio:930/620;overflow:hidden;cursor:pointer;position:relative;border-radius:3px}
+.gali img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease),filter .4s}
+.gali::after{content:'';position:absolute;inset:0;background:rgba(8,9,10,.32);transition:background .3s}
+.gali:hover img{transform:scale(1.07)}
+.gali:hover::after{background:rgba(8,9,10,.06)}
+
+/* ─── MODAL ─── */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:1.5rem}
+#ov.open{opacity:1;pointer-events:all}
+#modal{background:var(--card2);border:1px solid var(--rim2);border-radius:10px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;transform:scale(.94) translateY(20px);transition:transform .4s var(--spring);position:relative}
+#ov.open #modal{transform:scale(1) translateY(0)}
+#mcl{position:absolute;top:.85rem;right:.85rem;width:34px;height:34px;border-radius:50%;border:1px solid var(--rim);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;transition:border-color .2s;z-index:1}
+#mcl:hover{border-color:var(--red)}
+#mimg{width:100%;height:200px;object-fit:cover;border-radius:10px 10px 0 0}
+#mbody{padding:1.4rem}
+#mzone{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:.4rem}
+#mtitle{font-family:var(--disp);font-size:1.7rem;letter-spacing:.06em;margin-bottom:1rem}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+.mspec{background:var(--card);border-radius:5px;padding:.65rem .75rem}
+.msk{font-family:var(--mono);font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);margin-bottom:.2rem}
+.msv{font-size:.78rem;font-weight:500}
+.mstit{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem}
+.mst{display:flex;gap:.65rem;padding:.38rem 0;border-bottom:1px solid var(--rim);font-size:.78rem;color:var(--fg2)}
+.mst:last-child{border-bottom:none}
+.msn{font-family:var(--mono);font-size:.58rem;color:var(--red);min-width:1.5rem;margin-top:1px}
+
+/* ─── FOOTER ─── */
+#footer{background:var(--ink);border-top:1px solid var(--rim);padding:4rem 0 2rem}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:3rem}
+.flogo{font-family:var(--disp);font-size:2.2rem;letter-spacing:.08em}
+.flogo span{color:var(--red)}
+.fsub{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--fg2);margin-top:.25rem}
+.flinks{display:flex;gap:1.8rem;flex-wrap:wrap}
+.flinks a{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);transition:color .2s}
+.flinks a:hover{color:var(--fg)}
+.fbot{border-top:1px solid var(--rim);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fcopy{font-family:var(--mono);font-size:.58rem;color:var(--fg2)}
+.ftag{font-family:var(--mono);font-size:.58rem;color:var(--red);letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"><div id="cr"></div><div id="cd"></div></div>
+
+<nav id="nav">
+  <div class="nl"><div class="ndot"></div>GRR450</div>
+  <ul>
+    <li><a href="#ba-sec">Transform</a></li>
+    <li><a href="#t360">360°</a></li>
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#explorer">Panels</a></li>
+    <li><a href="#install">Install</a></li>
+  </ul>
+  <a href="#checklist" class="ncta">Checklist</a>
+  <button id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div id="mob">
+  <a href="#ba-sec">Transform</a><a href="#t360">360°</a>
+  <a href="#colors">Colors</a><a href="#explorer">Panels</a>
+  <a href="#install">Install</a><a href="#checklist">Checklist</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="herol">
+    <div id="herobd">● VINYL WRAP REFERENCE GUIDE</div>
+    <h1 id="herot"><span class="ht1">GUERRILLA</span><span class="ht2">450</span><span class="ht3">ASH BLACK</span></h1>
+    <div id="heromt">
+      <div class="hm">4 COLOUR ZONES · 3 TANK LAYERS</div>
+      <div class="hm">8-STEP INSTALL SEQUENCE</div>
+      <div class="hm">PANTONE · RAL · 3M FILM CODES</div>
+    </div>
+    <div id="heroscr"><div class="sl"></div>SCROLL TO EXPLORE</div>
+  </div>
+  <div id="heror">
+    <img src="assets/images/hero_right.jpg" alt="Royal Enfield Guerrilla 450 Ash Black" fetchpriority="high">
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker" aria-hidden="true">
+  <div class="tki" id="tki"></div>
+</div>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="wrap"><div class="stg">
+    <div class="si rv"><span class="sn"><span class="cnt" data-t="4">0</span></span><div class="sl2">Colour Zones</div></div>
+    <div class="sdv"></div>
+    <div class="si rv rv1"><span class="sn"><span class="cnt" data-t="3">0</span></span><div class="sl2">Tank Layers</div></div>
+    <div class="sdv"></div>
+    <div class="si rv rv2"><span class="sn"><span class="cnt" data-t="8">0</span></span><div class="sl2">Body Panels</div></div>
+    <div class="sdv"></div>
+    <div class="si rv rv3"><span class="sn"><span class="cnt" data-t="6">0</span><span class="su">mm</span></span><div class="sl2">Rim Tape Width</div></div>
+    <div class="sdv"></div>
+    <div class="si rv rv4"><span class="sn"><span class="cnt" data-t="24">0</span></span><div class="sl2">Reference Photos</div></div>
+  </div></div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<section id="ba-sec">
+  <div class="wrap">
+    <div class="bal">
+      <div class="rv">
+        <div class="lbl">Before vs After</div>
+        <h2 class="dt">THE TRANS&shy;FORM&shy;ATION</h2>
+        <p class="sub">Your factory Smoke Silver vs the Ash Black target livery. Drag the divider across to compare every surface — front fender to rear rim tape.</p>
+        <div class="chips">
+          <span class="chip">Matte Charcoal Base</span>
+          <span class="chip">Warm Titanium Gradient</span>
+          <span class="chip r">Red Halftone Graphic</span>
+          <span class="chip r">Rim Tape ×2</span>
+        </div>
+      </div>
+      <div class="rv rv2">
+        <div id="ba">
+          <div id="bab" style="background-image:url('assets/images/ba_before.jpg')"></div>
+          <div id="baa" style="background-image:url('assets/images/ba_after.jpg')"></div>
+          <div id="bal2"><div id="bah">
+            <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M6 1L1 7L6 13M14 1L19 7L14 13" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div></div>
+          <div id="bac1" class="bac">BEFORE — SMOKE SILVER</div>
+          <div id="bac2" class="bac">AFTER — ASH BLACK</div>
+        </div>
+        <p class="bahint">← DRAG TO COMPARE →</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 360 TURNTABLE -->
+<section id="t360">
+  <div class="wrap">
+    <header class="hd rv">
+      <div class="lbl">Multi-Angle Reference</div>
+      <h2 class="dt" style="text-align:center">360° TURNTABLE</h2>
+      <p class="sub" style="text-align:center;margin:0 auto 0">Drag left or right — five real angles from the factory photoshoot.</p>
+    </header>
+    <div class="rv rv1">
+      <div id="tt">
+        <canvas id="tc"></canvas>
+        <div id="dh"><span class="dha">‹</span><span>DRAG TO ROTATE</span><span class="dha">›</span></div>
+      </div>
+      <div id="thud"><span id="thud1">ROYAL ENFIELD GUERRILLA 450</span><span id="that">RIGHT PROFILE</span><span id="thud2">ASH BLACK</span></div>
+      <div id="fdots"></div>
+      <div id="alabs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section id="colors">
+  <div class="wrap">
+    <div class="czh rv">
+      <div><div class="lbl">Color System</div><h2 class="dt">4-ZONE COLOR MAP</h2></div>
+      <p class="sub">Click any zone for Pantone, RAL, HEX and vinyl film codes.</p>
+    </div>
+    <div class="czg rv rv1">
+      <div class="czc">
+        <div class="czb" style="background:#2E2E2E"><div class="czid">A</div></div>
+        <button class="czexp" aria-label="expand">+</button>
+        <div class="czbody">
+          <div class="czname">DARK CHARCOAL</div><div class="czfin">MATTE</div>
+          <div class="czrow"><span class="czk">HEX</span><span class="czv">#2E2E2E</span></div>
+          <div class="czrow"><span class="czk">Pantone</span><span class="czv">Cool Gray 11 C</span></div>
+          <div class="czrow"><span class="czk">RAL</span><span class="czv">9005 Jet Black</span></div>
+          <div class="czmore">
+            <div class="czrow" style="margin-top:.4rem"><span class="czk">Film 1</span><span class="czv">3M 1080-M12</span></div>
+            <div class="czrow"><span class="czk">Film 2</span><span class="czv">Avery SW900-180-M</span></div>
+            <div class="czrow"><span class="czk">Film 3</span><span class="czv">KPMF K75400</span></div>
+            <div class="czrow"><span class="czk">Panels</span><span class="czv">Tank, Fenders, Shrouds</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="czc">
+        <div class="czb" style="background:linear-gradient(135deg,#857E76,#A8A098)"><div class="czid" style="color:rgba(0,0,0,.2)">B</div></div>
+        <button class="czexp" aria-label="expand">+</button>
+        <div class="czbody">
+          <div class="czname">WARM TITANIUM</div><div class="czfin">SATIN</div>
+          <div class="czrow"><span class="czk">HEX</span><span class="czv">#857E76</span></div>
+          <div class="czrow"><span class="czk">Pantone</span><span class="czv">Warm Gray 9 C</span></div>
+          <div class="czrow"><span class="czk">RAL</span><span class="czv">7006 Beige Grey</span></div>
+          <div class="czmore">
+            <div class="czrow" style="margin-top:.4rem"><span class="czk">Film 1</span><span class="czv">3M 1080-S261</span></div>
+            <div class="czrow"><span class="czk">Film 2</span><span class="czv">Avery SW900-197-S</span></div>
+            <div class="czrow"><span class="czk">Note</span><span class="czv">Gradient feather 25mm</span></div>
+            <div class="czrow"><span class="czk">Panels</span><span class="czv">Upper tank, Seat, Tail</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="czc">
+        <div class="czb" style="background:#C8102E"><div class="czid" style="color:rgba(255,255,255,.18)">C</div></div>
+        <button class="czexp" aria-label="expand">+</button>
+        <div class="czbody">
+          <div class="czname">RE RED GRAPHIC</div><div class="czfin">GLOSS PRINT</div>
+          <div class="czrow"><span class="czk">HEX</span><span class="czv">#C8102E</span></div>
+          <div class="czrow"><span class="czk">Pantone</span><span class="czv">186 C</span></div>
+          <div class="czrow"><span class="czk">RAL</span><span class="czv">3028 Pure Red</span></div>
+          <div class="czmore">
+            <div class="czrow" style="margin-top:.4rem"><span class="czk">Film</span><span class="czv">Digital print clear cast</span></div>
+            <div class="czrow"><span class="czk">Alt</span><span class="czv">3M 1080-G13 (solids)</span></div>
+            <div class="czrow"><span class="czk">DPI</span><span class="czv">300 DPI minimum</span></div>
+            <div class="czrow"><span class="czk">Panels</span><span class="czv">Tank halftone overlay</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="czc">
+        <div class="czb" style="background:linear-gradient(135deg,#1a1a1a 50%,#C8102E 50%)"><div class="czid" style="color:rgba(255,255,255,.12)">D</div></div>
+        <button class="czexp" aria-label="expand">+</button>
+        <div class="czbody">
+          <div class="czname">RIM TAPE</div><div class="czfin">GLOSS 6MM</div>
+          <div class="czrow"><span class="czk">HEX</span><span class="czv">#C8102E (=Zone C)</span></div>
+          <div class="czrow"><span class="czk">Pantone</span><span class="czv">186 C</span></div>
+          <div class="czrow"><span class="czk">Length</span><span class="czv">~3.76m total</span></div>
+          <div class="czmore">
+            <div class="czrow" style="margin-top:.4rem"><span class="czk">Film</span><span class="czv">Pre-cut 6mm pinstripe</span></div>
+            <div class="czrow"><span class="czk">Alt</span><span class="czv">3M 1080-G13 cut strips</span></div>
+            <div class="czrow"><span class="czk">Note</span><span class="czv">No join on outward face</span></div>
+            <div class="czrow"><span class="czk">Wheels</span><span class="czv">Both 17″ alloy rims</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL EXPLORER -->
+<section id="explorer">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:3rem"><div class="lbl">Interactive Map</div><h2 class="dt">PANEL BREAKDOWN</h2></div>
+    <div class="exg">
+      <div id="eiw" class="rv">
+        <img src="assets/images/angle_3_right.jpg" id="ebike" alt="Guerrilla 450 panel map">
+        <div class="hs" style="left:50%;top:32%;width:26px;height:26px;margin:-13px 0 0 -13px" data-p="0" tabindex="0" role="button"><div class="hsr"></div><div class="hsd"></div><div class="hstag">TANK</div></div>
+        <div class="hs" style="left:28%;top:23%;width:26px;height:26px;margin:-13px 0 0 -13px" data-p="1" tabindex="0" role="button"><div class="hsr"></div><div class="hsd"></div><div class="hstag">SEAT COWL</div></div>
+        <div class="hs" style="left:42%;top:55%;width:26px;height:26px;margin:-13px 0 0 -13px" data-p="2" tabindex="0" role="button"><div class="hsr"></div><div class="hsd"></div><div class="hstag">SIDE PANEL</div></div>
+        <div class="hs" style="left:74%;top:42%;width:26px;height:26px;margin:-13px 0 0 -13px" data-p="3" tabindex="0" role="button"><div class="hsr"></div><div class="hsd"></div><div class="hstag">FRONT FENDER</div></div>
+        <div class="hs" style="left:16%;top:52%;width:26px;height:26px;margin:-13px 0 0 -13px" data-p="4" tabindex="0" role="button"><div class="hsr"></div><div class="hsd"></div><div class="hstag">REAR FENDER</div></div>
+        <div class="hs" style="left:22%;top:74%;width:26px;height:26px;margin:-13px 0 0 -13px" data-p="5" tabindex="0" role="button"><div class="hsr"></div><div class="hsd"></div><div class="hstag">RIM TAPE</div></div>
+      </div>
+      <div class="rv rv2">
+        <div class="plist" id="plist">
+          <div class="pi on" data-p="0" tabindex="0" role="button"><div class="piz" style="background:#4A3030;color:#ddd">A+B+C</div><div class="pin"><div class="piname">Fuel Tank — Both Sides</div><div class="pidesc">3-LAYER · BASE + GRADIENT + GRAPHIC</div></div><div class="pisz">420×200mm</div></div>
+          <div class="pi" data-p="1" tabindex="0" role="button"><div class="piz" style="background:#857E76;color:#1a1a1a">B</div><div class="pin"><div class="piname">Seat Cowl / Tail Hump</div><div class="pidesc">ZONE B · WARM TITANIUM SATIN</div></div><div class="pisz">340×200mm</div></div>
+          <div class="pi" data-p="2" tabindex="0" role="button"><div class="piz" style="background:#4A3030;color:#ddd">B+C</div><div class="pin"><div class="piname">Side Panels L & R</div><div class="pidesc">TITANIUM BG + GUERRILLA 450 BADGE</div></div><div class="pisz">200×120mm</div></div>
+          <div class="pi" data-p="3" tabindex="0" role="button"><div class="piz" style="background:#2E2E2E;color:#aaa">A</div><div class="pin"><div class="piname">Front Fender</div><div class="pidesc">ZONE A · MATTE CHARCOAL</div></div><div class="pisz">280×130mm</div></div>
+          <div class="pi" data-p="4" tabindex="0" role="button"><div class="piz" style="background:#2E2E2E;color:#aaa">A</div><div class="pin"><div class="piname">Rear Fender / Mudguard</div><div class="pidesc">ZONE A · MATTE CHARCOAL</div></div><div class="pisz">300×180mm</div></div>
+          <div class="pi" data-p="5" tabindex="0" role="button"><div class="piz" style="background:#C8102E;color:#fff">D</div><div class="pin"><div class="piname">Rim Tape × 2 Wheels</div><div class="pidesc">6MM RED · FULL CIRCUMFERENCE</div></div><div class="pisz">6mm×3.76m</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYERS -->
+<section id="layers">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:3rem"><div class="lbl">Tank Construction</div><h2 class="dt">3-LAYER BUILD</h2><p class="sub">The tank is the most complex panel — three vinyl layers applied in sequence.</p></div>
+    <div class="layg">
+      <div class="lv rv">
+        <div class="li on" id="li0" style="background-image:url('assets/images/ba_before.jpg')"></div>
+        <div class="li" id="li1" style="background-image:url('assets/images/ba_after.jpg')"></div>
+        <div class="li" id="li2" style="background-image:url('assets/images/tank_right.jpg')"></div>
+        <div class="li" id="li3" style="background-image:url('assets/images/tank_detail.jpg')"></div>
+        <div class="lbadge" id="lbdg">SELECT A LAYER</div>
+      </div>
+      <div class="lss rv rv2">
+        <div class="ls on" data-l="0"><div class="lsh"><span class="lsn">00</span><span class="lst">START</span><span class="lsic">→</span></div><div class="lsb"><p>Factory Smoke Silver. Full degreasing, badge removal and clay bar treatment before any vinyl is applied.</p><div class="lsfilm">IPA + Clay bar · 30 min cure</div></div></div>
+        <div class="ls" data-l="1"><div class="lsh"><span class="lsn">01</span><span class="lst"><span class="sw" style="background:#2E2E2E"></span>ZONE A BASE</span><span class="lsic">→</span></div><div class="lsb"><p>Matte dark charcoal to full lower tank body. Squeegee flat, tuck under lip edges 10–15mm overlap. Post-heat all edges at 65°C.</p><div class="lsfilm">3M 1080-M12 Matte Black</div></div></div>
+        <div class="ls" data-l="2"><div class="lsh"><span class="lsn">02</span><span class="lst"><span class="sw" style="background:#857E76"></span>ZONE B GRADIENT</span><span class="lsic">→</span></div><div class="lsb"><p>Warm titanium satin to upper 50% of tank side. Feather lower edge 20–25mm into Zone A with progressive heat-stretch. Best result: single gradient-printed film for full tank.</p><div class="lsfilm">3M 1080-S261 or gradient print</div></div></div>
+        <div class="ls" data-l="3"><div class="lsh"><span class="lsn">03</span><span class="lst"><span class="sw" style="background:#C8102E"></span>ZONE C GRAPHIC</span><span class="lsic">→</span></div><div class="lsb"><p>Printed clear cast vinyl overlay over A+B. GUERRILLA stencil text in dark charcoal, red halftone dots (4–10mm), RE badge graphic. Align text centre ~180mm from tank nose.</p><div class="lsfilm">Custom digital print — clear cast vinyl</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPHICS SPEC -->
+<section id="gfx">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:3rem"><div class="lbl">Design Spec</div><h2 class="dt">GRAPHIC ARTWORK</h2></div>
+    <div class="gfxg">
+      <div class="rv gfxiw"><img src="assets/images/tank_right.jpg" alt="Tank halftone graphic" loading="lazy"></div>
+      <div class="rv rv2 glist">
+        <div class="gc"><div class="gcid">G1</div><div class="gct">GUERRILLA DISPLAY TEXT</div><div class="gcb">Bold military stencil uppercase. <strong>Height ~60–65mm</strong>. Color: Zone A charcoal on silver gradient. Font: <strong>Barlow Condensed Black</strong>. Halftone dots appear OVER the letterforms.</div></div>
+        <div class="gc"><div class="gcid">G2</div><div class="gct">HALFTONE DOT FIELD</div><div class="gcb">Solid circles in <strong>Pantone 186 C</strong>. Diameter <strong>4mm sparse → 10mm dense</strong>. Density increases lower-right. ~40–60 dots per tank side. Dot layer sits above text.</div></div>
+        <div class="gc"><div class="gcid">G3</div><div class="gct">ROYAL ENFIELD BADGE</div><div class="gcb">Upper-left tank, <strong>~30mm from nose, 25mm from top</strong>. Source from RE accessories — <strong>do not recreate</strong>. Applied as separate decal over graphic layer.</div></div>
+        <div class="gc"><div class="gcid">G4</div><div class="gct">PRINT FILE SPEC</div><div class="gcb"><strong>3M IJ180Cv3</strong> clear cast + gloss laminate. <strong>300 DPI</strong>, CMYK. File: <strong>420×200mm + 5mm bleed</strong>. Measure tank before sending to printer.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL TIMELINE -->
+<section id="install">
+  <div class="wrap">
+    <div class="inth rv"><div class="lbl">Step by Step</div><h2 class="dt">INSTALLATION SEQUENCE</h2></div>
+    <div class="tl rv rv1">
+      <div class="tlline"></div><div class="tlprog" id="tlp"></div>
+      <div class="ts" data-s="0"><div class="tsd">01</div><div class="tst">SURFACE PREP</div><div class="tsd2">Degrease all panels with 70% IPA. Remove factory badges and stickers. Clay bar painted surfaces. Allow minimum 30 min dry time.</div><span class="tsz">NO FILM YET</span></div>
+      <div class="ts" data-s="1"><div class="tsd">02</div><div class="tst">REMOVE PANELS</div><div class="tsd2">Side panels (2–3 screws), front fender (3 bolts), rear fender (4 bolts + light), seat cowl (2 bolts under seat).</div><span class="tsz">TOOLS REQUIRED</span></div>
+      <div class="ts" data-s="2"><div class="tsd">03</div><div class="tst">ZONE A — CHARCOAL BASE</div><div class="tsd2">Matte dark charcoal to front fender, rear fender, tank lower body both sides, headlight surround. Heat 60–65°C on curves. Tuck edges 10–15mm.</div><span class="tsz">ZONE A · 3M 1080-M12</span></div>
+      <div class="ts" data-s="3"><div class="tsd">04</div><div class="tst">ZONE B — TITANIUM GRADIENT</div><div class="tsd2">Satin titanium to seat cowl/tail (full) and upper tank zones. Feather Zone B into Zone A with 20–25mm heat overlap.</div><span class="tsz">ZONE B · 3M 1080-S261</span></div>
+      <div class="ts" data-s="4"><div class="tsd">05</div><div class="tst">SIDE PANELS</div><div class="tsd2">Titanium upper 60%, charcoal lower 40%. GUERRILLA 450 badge decal centred on panel. Reinstall — check all clips engage.</div><span class="tsz">ZONE B + BADGE</span></div>
+      <div class="ts" data-s="5"><div class="tsd">06</div><div class="tst">ZONE C — GRAPHIC OVERLAY</div><div class="tsd2">Printed clear vinyl to both tank sides over A+B. GUERRILLA text centre ~180mm from nose, ~85mm from bottom. RE badge as separate decal.</div><span class="tsz">ZONE C · CUSTOM PRINT</span></div>
+      <div class="ts" data-s="6"><div class="tsd">07</div><div class="tst">ZONE D — RIM TAPE</div><div class="tsd2">Clean rim lips with IPA. 6mm gloss red tape from valve stem, full circumference. No join on outward face. Post-heat 50°C.</div><span class="tsz">ZONE D · 6MM RED</span></div>
+      <div class="ts" data-s="7"><div class="tsd">08</div><div class="tst">FINAL QC + CURE</div><div class="tsd2">Post-heat ALL panel edges 65°C. Inspect graphic alignment and rim tape. 24-hour cure before riding. No washing 48 hours.</div><span class="tsz">COMPLETE ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:3rem"><div class="lbl">Installer Checklist</div><h2 class="dt">MATERIALS & TOOLS</h2><p class="sub">Tap items to mark them off before you start.</p></div>
+    <div class="clg rv rv1">
+      <div class="clcard"><div class="clh">Vinyl Films<span class="clhp" id="cp0">0/4</span></div><div class="clpb"><div class="clpf" id="cpf0"></div></div><div data-g="0">
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Zone A — Matte Charcoal</span><span class="clq">~2.5m²</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Zone B — Satin Titanium</span><span class="clq">~0.8m²</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Zone C — Printed graphic</span><span class="clq">~0.6m²</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Zone D — Rim tape 6mm</span><span class="clq">~4.5m</span></div>
+      </div></div>
+      <div class="clcard"><div class="clh">Tools<span class="clhp" id="cp1">0/6</span></div><div class="clpb"><div class="clpf" id="cpf1"></div></div><div data-g="1">
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Felt-edge squeegee</span><span class="clq">×2</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Heat gun 40–80°C</span><span class="clq">×1</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Trim knife + fresh blades</span><span class="clq">×10</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Knifeless tape</span><span class="clq">3–4m</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Panel removal tools</span><span class="clq">1 set</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Masking tape</span><span class="clq">1 roll</span></div>
+      </div></div>
+      <div class="clcard"><div class="clh">Consumables<span class="clhp" id="cp2">0/5</span></div><div class="clpb"><div class="clpf" id="cpf2"></div></div><div data-g="2">
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">IPA 70% solution</span><span class="clq">500ml+</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Lint-free microfibre cloths</span><span class="clq">×6</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Clay bar kit</span><span class="clq">×1</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Nitrile gloves</span><span class="clq">×10pr</span></div>
+        <div class="cli"><div class="clcb"><span class="clck">✓</span></div><span class="clt">Tack cloth</span><span class="clq">×4</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:6rem 0;background:var(--ink)">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:2rem"><div class="lbl">Reference</div><h2 class="dt">ALL ANGLES</h2></div>
+    <div class="galg rv rv1">
+      <div class="gali"><img src="assets/images/angle_3_right.jpg" alt="Right profile" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/angle_4_frontright.jpg" alt="Front right" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/angle_0_frontleft.jpg" alt="Front left" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/angle_2_rear3q.jpg" alt="Rear 3/4" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/tank_right.jpg" alt="Tank right" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/tank_detail.jpg" alt="Tank front" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/side_panel.jpg" alt="Side panel badge" loading="lazy"></div>
+      <div class="gali"><img src="assets/images/seat_top.jpg" alt="Seat" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="wrap">
+    <div class="frow">
+      <div><div class="flogo">GRR<span>450</span></div><div class="fsub">ASH BLACK VINYL WRAP REFERENCE — FOR INSTALLER USE</div></div>
+      <div class="flinks">
+        <a href="#ba-sec">Transform</a><a href="#t360">360°</a>
+        <a href="#colors">Colors</a><a href="#explorer">Panels</a>
+        <a href="#layers">Layers</a><a href="#install">Install</a>
+      </div>
+    </div>
+    <div class="fbot"><div class="fcopy">Royal Enfield Guerrilla 450 · Vinyl Wrap Reference Guide</div><div class="ftag">SHADOW ASH · PANTONE 186C · 3M 1080</div></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="ov" role="dialog" aria-modal="true">
+  <div id="modal">
+    <button id="mcl" aria-label="Close">×</button>
+    <img id="mimg" src="" alt="">
+    <div id="mbody">
+      <div id="mzone"></div><div id="mtitle"></div>
+      <div class="mspecs" id="mspecs"></div>
+      <div class="mstit">INSTALLATION NOTES</div>
+      <div id="msteps"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* CURSOR */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.cssText=`left:${mx}px;top:${my}px`});
+(function rf(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.cssText=`left:${rx}px;top:${ry}px`;requestAnimationFrame(rf)})();
+document.querySelectorAll('a,button,[role=button],input,.pi,.czc,.cli,.ls,.gali,.hs').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* NAV */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>50),{passive:true});
+
+/* MOBILE */
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mob');
+let mop=false;
+hbg.onclick=()=>{
+  mop=!mop;mob.classList.toggle('open',mop);
+  const s=hbg.querySelectorAll('span');
+  s[0].style.transform=mop?'rotate(45deg) translate(4px,5px)':'';
+  s[1].style.opacity=mop?'0':'1';
+  s[2].style.transform=mop?'rotate(-45deg) translate(4px,-5px)':'';
+};
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mop=false;mob.classList.remove('open')}));
+
+/* REVEAL */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+
+/* COUNTERS */
+document.querySelectorAll('.cnt').forEach(el=>{
+  const io=new IntersectionObserver(es=>{
+    if(!es[0].isIntersecting)return;
+    const t=+el.dataset.t;let c=0;
+    const s=setInterval(()=>{c=Math.min(c+Math.ceil(t/20),t);el.textContent=c;if(c>=t)clearInterval(s)},50);
+    io.unobserve(el);
+  },{threshold:.5});
+  io.observe(el);
+});
+
+/* TICKER */
+const TICK='ROYAL ENFIELD · GUERRILLA 450 · ASH BLACK · SHADOW ASH · PANTONE 186C · 3M 1080-M12 · VINYL WRAP GUIDE · ';
+const tki=document.getElementById('tki');
+let ts='';for(let i=0;i<6;i++)ts+=`<span class="tks">${TICK}</span>`;
+tki.innerHTML=ts+ts;
+
+/* BEFORE/AFTER */
+const ba=document.getElementById('ba'),baa=document.getElementById('baa'),bal=document.getElementById('bal2');
+let bdrag=false,bp=50;
+function setBA(p){bp=Math.max(2,Math.min(98,p));baa.style.clipPath=`inset(0 ${100-bp}% 0 0)`;bal.style.left=bp+'%'}
+setBA(50);
+function gp(e){const r=ba.getBoundingClientRect();return((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100}
+ba.addEventListener('mousedown',e=>{bdrag=true;setBA(gp(e))});
+ba.addEventListener('touchstart',e=>{bdrag=true;setBA(gp(e))},{passive:true});
+window.addEventListener('mousemove',e=>{if(bdrag)setBA(gp(e))});
+window.addEventListener('touchmove',e=>{if(bdrag)setBA(gp(e))},{passive:true});
+window.addEventListener('mouseup',()=>bdrag=false);
+window.addEventListener('touchend',()=>bdrag=false);
+
+/* 360 TURNTABLE */
+const FRAMES=[
+  'assets/images/angle_0_frontleft.jpg',
+  'assets/images/angle_1_left.jpg',
+  'assets/images/angle_2_rear3q.jpg',
+  'assets/images/angle_3_right.jpg',
+  'assets/images/angle_4_frontright.jpg'
+];
+const ANGLES=['FRONT-LEFT','LEFT PROFILE','REAR 3/4','RIGHT PROFILE','FRONT-RIGHT'];
+const tc=document.getElementById('tc'),tctx=tc.getContext('2d'),dh=document.getElementById('dh');
+const that=document.getElementById('that');
+tc.width=1400;tc.height=800;
+let imgs=[],loaded=0,cF=3,pF=3,fade=1,anim=null,tdrag=false,tsx=0,tsf=3;
+
+FRAMES.forEach((s,i)=>{
+  const img=new Image();
+  img.onload=()=>{loaded++;if(loaded===FRAMES.length)initT()};
+  img.src=s;imgs[i]=img;
+});
+
+function drawT(){
+  tctx.drawImage(imgs[cF],0,0,1400,800);
+  if(fade<1){
+    tctx.globalAlpha=1-fade;
+    tctx.drawImage(imgs[pF],0,0,1400,800);
+    tctx.globalAlpha=1;
+    fade=Math.min(1,fade+.1);
+    anim=requestAnimationFrame(drawT);
+  }else{anim=null}
+  document.querySelectorAll('.fd').forEach((d,i)=>d.classList.toggle('on',i===cF));
+  document.querySelectorAll('.al').forEach((d,i)=>d.classList.toggle('on',i===cF));
+}
+function goTo(f){
+  const nf=((f%FRAMES.length)+FRAMES.length)%FRAMES.length;
+  if(nf===cF)return;
+  pF=cF;cF=nf;fade=0;that.textContent=ANGLES[cF];
+  if(anim)cancelAnimationFrame(anim);
+  drawT();
+}
+function initT(){
+  drawT();
+  const fd=document.getElementById('fdots'),al=document.getElementById('alabs');
+  FRAMES.forEach((_,i)=>{
+    const d=document.createElement('div');d.className='fd'+(i===3?' on':'');
+    d.onclick=()=>goTo(i);fd.appendChild(d);
+    const l=document.createElement('div');l.className='al'+(i===3?' on':'');
+    l.textContent=ANGLES[i];l.onclick=()=>goTo(i);al.appendChild(l);
+  });
+}
+tc.addEventListener('mousedown',e=>{tdrag=true;tsx=e.clientX;tsf=cF;dh.classList.add('hide')});
+tc.addEventListener('touchstart',e=>{tdrag=true;tsx=e.touches[0].clientX;tsf=cF;dh.classList.add('hide')},{passive:true});
+window.addEventListener('mousemove',e=>{if(!tdrag)return;const dx=e.clientX-tsx;goTo(tsf-Math.round(dx/100))});
+window.addEventListener('touchmove',e=>{if(!tdrag)return;const dx=e.touches[0].clientX-tsx;goTo(tsf-Math.round(dx/80))},{passive:true});
+window.addEventListener('mouseup',()=>tdrag=false);
+window.addEventListener('touchend',()=>tdrag=false);
+
+/* COLOR CARDS */
+document.querySelectorAll('.czc').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.czc').forEach(x=>{if(x!==c)x.classList.remove('open')});
+    c.classList.toggle('open');
+  });
+});
+
+/* LAYERS */
+const lbdg=['Current · Smoke Silver','Layer 1 · Zone A dark charcoal base','Layer 2 · Zone B warm titanium gradient','Layer 3 · Zone C graphic overlay'];
+document.querySelectorAll('.ls').forEach((s,i)=>{
+  s.addEventListener('click',()=>{
+    document.querySelectorAll('.ls').forEach(x=>x.classList.remove('on'));
+    s.classList.add('on');
+    ['li0','li1','li2','li3'].forEach((id,j)=>document.getElementById(id).classList.toggle('on',j===i));
+    const lb=document.getElementById('lbdg');lb.textContent=lbdg[i];lb.classList.add('show');
+  });
+});
+
+/* PANEL EXPLORER */
+const PD=[
+  {name:'Fuel Tank — Both Sides',zone:'ZONE A + B + C',img:'assets/images/angle_3_right.jpg',specs:[{l:'Size',v:'420×200mm each'},{l:'Zones',v:'A + B + C (3 layers)'},{l:'Film',v:'3M 1080-M12 base'},{l:'Gradient',v:'3M 1080-S261'}],steps:['IPA degrease + clay bar · 30 min dry','Apply Zone A matte charcoal — full tank side','Feather Zone B titanium into Zone A (20–25mm)','Apply Zone C graphic overlay — align text centre','Post-heat all edges 65°C']},
+  {name:'Seat Cowl / Tail Hump',zone:'ZONE B',img:'assets/images/seat_top.jpg',specs:[{l:'Size',v:'340×200mm'},{l:'Zone',v:'B — Warm Titanium'},{l:'Film',v:'3M 1080-S261'},{l:'Note',v:'Large compound curve'}],steps:['Remove: 2 bolts under seat base','Cast stretch vinyl only — compound curve','Overlap 15mm under all lip edges','Post-heat progressively on curves']},
+  {name:'Side Panels — L & R',zone:'ZONE B + C',img:'assets/images/side_panel.jpg',specs:[{l:'Size',v:'200×120mm each'},{l:'Zones',v:'B upper + C badge'},{l:'Film',v:'3M 1080-S261 + print'},{l:'Badge',v:'GUERRILLA 450 decal'}],steps:['Remove: 2–3 screws + 1 clip per side','Zone B titanium to upper 60%','Zone A charcoal to lower 40%','Centre GUERRILLA 450 badge decal','Post-heat + refit all clips']},
+  {name:'Front Fender',zone:'ZONE A',img:'assets/images/angle_4_frontright.jpg',specs:[{l:'Size',v:'280×130mm'},{l:'Zone',v:'A — Matte Charcoal'},{l:'Film',v:'3M 1080-M12'},{l:'Curve',v:'Compound at nose'}],steps:['Remove: 3 bolts','Zone A film — overlap 15mm under lips','4–6 relief cuts at nose curve','Post-heat 65°C all edges']},
+  {name:'Rear Fender / Mudguard',zone:'ZONE A',img:'assets/images/angle_2_rear3q.jpg',specs:[{l:'Size',v:'300×180mm'},{l:'Zone',v:'A — Matte Charcoal'},{l:'Film',v:'3M 1080-M12'},{l:'Note',v:'More curved than front'}],steps:['Remove: 4 bolts + tail light connector','Cast vinyl only — rear fender more curved','Work centre outward with heat','Post-heat 65°C on wheel arch radius']},
+  {name:'Rim Tape × 2 Wheels',zone:'ZONE D',img:'assets/images/angle_3_right.jpg',specs:[{l:'Width',v:'6mm precisely'},{l:'Color',v:'Pantone 186C / #C8102E'},{l:'Length',v:'~1.88m per wheel'},{l:'Note',v:'No join on outward face'}],steps:['Clean rim lip with IPA','Start at valve stem','Press firmly in 100mm sections','Post-heat at 50°C for final bond']},
+];
+const pis=document.querySelectorAll('.pi'),hss=document.querySelectorAll('.hs');
+function actP(i){pis.forEach((p,j)=>p.classList.toggle('on',j===i));hss.forEach((h,j)=>h.style.opacity=j===i?'1':'0.5')}
+pis.forEach((p,i)=>{p.addEventListener('click',()=>{actP(i);openModal(i)});p.addEventListener('keydown',e=>{if(e.key==='Enter')openModal(i)})});
+hss.forEach((h,i)=>{h.addEventListener('click',()=>{actP(i);openModal(i)});h.addEventListener('keydown',e=>{if(e.key==='Enter')openModal(i)})});
+
+/* MODAL */
+const ov=document.getElementById('ov');
+document.getElementById('mcl').onclick=close_modal;
+ov.addEventListener('click',e=>{if(e.target===ov)close_modal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_modal()});
+function close_modal(){ov.classList.remove('open');document.body.style.overflow=''}
+function openModal(i){
+  const d=PD[i];
+  document.getElementById('mimg').src=d.img;
+  document.getElementById('mzone').textContent=d.zone;
+  document.getElementById('mtitle').textContent=d.name;
+  document.getElementById('mspecs').innerHTML=d.specs.map(s=>`<div class="mspec"><div class="msk">${s.l}</div><div class="msv">${s.v}</div></div>`).join('');
+  document.getElementById('msteps').innerHTML=d.steps.map((s,j)=>`<div class="mst"><span class="msn">${String(j+1).padStart(2,'0')}</span>${s}</div>`).join('');
+  ov.classList.add('open');document.body.style.overflow='hidden';
+}
+
+/* TIMELINE */
+const tss=document.querySelectorAll('.ts'),tlp=document.getElementById('tlp');
+const tio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('done');
+    const n=[...tss].filter(s=>s.classList.contains('done')).length;
+    tlp.style.height=((n-1)/Math.max(tss.length-1,1)*100)+'%';
+  });
+},{threshold:.7});
+tss.forEach(s=>tio.observe(s));
+
+/* CHECKLIST */
+[0,1,2].forEach(g=>{
+  const list=document.querySelector(`[data-g="${g}"]`);
+  const fill=document.getElementById(`cpf${g}`),prog=document.getElementById(`cp${g}`);
+  const items=list.querySelectorAll('.cli');
+  const upd=()=>{
+    const n=[...items].filter(i=>i.classList.contains('ck')).length;
+    fill.style.width=(n/items.length*100)+'%';prog.textContent=n+'/'+items.length;
+  };
+  items.forEach(item=>item.addEventListener('click',()=>{item.classList.toggle('ck');upd()}));
+});
+
+/* GALLERY LIGHTBOX */
+document.querySelectorAll('.gali').forEach((item,i)=>{
+  item.addEventListener('click',()=>{
+    const src=item.querySelector('img').src;
+    document.getElementById('mimg').src=src;
+    document.getElementById('mzone').textContent='REFERENCE PHOTO';
+    document.getElementById('mtitle').textContent=ANGLES[i]||'Detail View';
+    document.getElementById('mspecs').innerHTML='';
+    document.getElementById('msteps').innerHTML='';
+    ov.classList.add('open');
+  });
+});
+
+/* ACTIVE NAV */
+const nls=document.querySelectorAll('nav a[href^="#"]');
+const nio=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)nls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))});
+},{threshold:.4,rootMargin:'-45% 0px -45% 0px'});
+['ba-sec','t360','colors','explorer','install','checklist'].forEach(id=>{
+  const el=document.getElementById(id);if(el)nio.observe(el);
+});
+</script>
+</body>
+</html>
